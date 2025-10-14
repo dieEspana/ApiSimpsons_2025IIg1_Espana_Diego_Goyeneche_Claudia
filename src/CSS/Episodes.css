@@ -1,0 +1,187 @@
+.episodes-bg {
+  min-height: 100vh;
+  background-image: url("https://diesimpsons.de/media/socialmedia/springfield-skyline.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.episodes-container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.episodes-container h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2.2rem;
+  color: #ffcc00;
+  text-shadow: 3px 3px 6px #000;
+  font-weight: bold;
+}
+
+.episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.8rem;
+}
+
+/* 🔍 Contenedor de filtros */
+.filters-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* 🟡 Caja del buscador */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 0.3rem;
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.3);
+  transition: all 0.3s ease;
+}
+
+.search-box:hover {
+  box-shadow: 0 0 12px rgba(255, 235, 59, 0.6);
+}
+
+/* 🔹 Input del buscador */
+.search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  color: #000;
+  width: 200px;
+}
+
+.search-input::placeholder {
+  color: #444;
+}
+
+/* 🔸 Botón Buscar */
+.btn-search {
+  background: linear-gradient(90deg, #fdd835, #ffca28);
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ffeb3b, #fdd835);
+  box-shadow: 0 0 12px rgba(255, 235, 59, 0.6);
+}
+
+/* 🎬 Selector de temporada */
+.filter-box {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 0.3rem 0.8rem;
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.3);
+}
+
+.season-select {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  color: #000;
+  outline: none;
+  cursor: pointer;
+}
+
+.season-select option {
+  background-color: #fff8e1;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .search-input {
+    width: 140px;
+  }
+
+  .episodes-container h2 {
+    font-size: 1.8rem;
+  }
+}
+.fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.filters-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-input {
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.7);
+}
+
+.btn-search {
+  background: linear-gradient(90deg, #fdd835, #fbc02d);
+  border: none;
+  border-radius: 10px;
+  color: #222;
+  padding: 0.6rem 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #ffee58, #fdd835);
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+}

@@ -1,0 +1,83 @@
+/* src/pages/Home.css */
+
+.home-container {
+  height: calc(100vh - 80px);
+  background: url("https://i.imgur.com/https://pin.it/6KVHUxPhS.https://pin.it/2qGptawLC") repeat-x top center,
+              linear-gradient(180deg, #a1c4fd, #c2e9fb);
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.home-content {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 25px;
+  padding: 2rem 3rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  max-width: 700px;
+}
+
+.home-logo {
+  height: 100px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  color: #1c1c1c;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Botones */
+.btn {
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 30px;
+  color: #1c1c1c;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #ffeb3b;
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 235, 59, 0.4);
+}
+
+/* Adaptable a móviles */
+@media (max-width: 768px) {
+  .home-content {
+    padding: 1.5rem;
+  }
+
+  .home-logo {
+    height: 80px;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}

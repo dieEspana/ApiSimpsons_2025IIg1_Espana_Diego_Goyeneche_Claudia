@@ -1,0 +1,149 @@
+.location-card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  text-align: center;
+  transition: all 0.4s ease;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateY(0);
+  position: relative;
+}
+
+/* 🔹 Brillo suave tipo “halo Simpsons” */
+.location-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.2) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.location-card:hover::before {
+  opacity: 1;
+}
+
+.location-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔹 Animación de flotación constante */
+@keyframes floaty {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* 🔹 Movimiento + sombra amarilla al pasar el mouse */
+.location-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 6px 25px rgba(255, 235, 59, 0.6);
+  border: 1.5px solid rgba(255, 235, 59, 0.8);
+}
+
+/* 🔹 Imagen de la localización */
+.location-image {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.location-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* 🔹 Efecto dinámico al pasar el mouse */
+.location-card:hover .location-image img {
+  transform: scale(1.05) rotate(-1deg);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.6));
+}
+
+/* 🟡 Información de la tarjeta */
+.location-info {
+  color: #111;
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.location-info h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #000;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.location-info p {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* 🟢 Resalte en el título */
+.location-card:hover .location-info h3 {
+  color: #fdd835;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.6);
+}
+
+/* 🔹 Botón de detalles (opcional) */
+.btn-detail {
+  background: linear-gradient(90deg, #ffca28, #fbc02d);
+  color: #000;
+  padding: 0.6rem 1.3rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  align-self: center;
+  margin-top: 1rem;
+}
+
+.btn-detail:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, #ffeb3b, #fdd835);
+  box-shadow: 0 0 12px rgba(255, 235, 59, 0.6);
+}
+
+/* 🔹 Responsividad */
+@media (max-width: 768px) {
+  .location-card {
+    padding: 0.8rem;
+  }
+
+  .location-image {
+    height: 150px;
+  }
+
+  .location-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .location-info p {
+    font-size: 0.9rem;
+  }
+}
